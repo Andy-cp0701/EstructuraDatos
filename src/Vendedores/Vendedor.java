@@ -4,7 +4,6 @@ public class Vendedor<String> {
     public String nombre;
     Nodo inicio;
     Nodo fin;   
-
     public Vendedor(int clave, String nombre) {
         this.clave = clave;
         this.nombre = nombre;

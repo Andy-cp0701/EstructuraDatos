@@ -25,38 +25,30 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 public class MenuRecopilatorio extends JFrame {
-
-    private final JTextArea areaSalida;
-
+private final JTextArea areaSalida;
     public MenuRecopilatorio() {
         setTitle("Recopilatorio - Estructura de Datos");
         setSize(780, 540);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
-
         JLabel titulo = new JLabel("Proyecto Recopilatorio de Estructuras y Algoritmos", SwingConstants.CENTER);
         titulo.setFont(new Font("SansSerif", Font.BOLD, 18));
         titulo.setBorder(BorderFactory.createEmptyBorder(12, 10, 4, 10));
         add(titulo, BorderLayout.NORTH);
-
         JPanel panelBotones = new JPanel(new GridLayout(5, 1, 10, 10));
         panelBotones.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 10));
-
         JButton btnSoloBusqueda = new JButton("1. Solo búsqueda");
         JButton btnBusquedaOrden = new JButton("2. Búsqueda y ordenamiento");
         JButton btnOrdenLento = new JButton("3. Ordenamiento lento");
         JButton btnOrdenMultiple = new JButton("4. Ordenamiento múltiple");
         JButton btnEstructuras = new JButton("5. Estructuras sin búsqueda/ordenamiento");
-
         panelBotones.add(btnSoloBusqueda);
         panelBotones.add(btnBusquedaOrden);
         panelBotones.add(btnOrdenLento);
         panelBotones.add(btnOrdenMultiple);
         panelBotones.add(btnEstructuras);
-
         add(panelBotones, BorderLayout.WEST);
-
         areaSalida = new JTextArea();
         areaSalida.setEditable(false);
         areaSalida.setFont(new Font("Monospaced", Font.PLAIN, 13));
@@ -65,7 +57,6 @@ public class MenuRecopilatorio extends JFrame {
         scroll.setBorder(BorderFactory.createTitledBorder("Resultado de ejecución"));
         add(scroll, BorderLayout.CENTER);
 
-        // 1. Solo búsqueda -> submenú con BusquedaSecu y BusquedaGUI
         btnSoloBusqueda.addActionListener(e -> abrirSubmenu(
                 "Solo búsqueda",
                 new String[]{"BusquedaSecu (ingresar 15 datos y buscar)", "BusquedaGUI (Ventana matriz 4x4)"},
@@ -75,10 +66,8 @@ public class MenuRecopilatorio extends JFrame {
                 }
         ));
 
-        // 2. Búsqueda y ordenamiento -> ejecuta directo BusquedaBinaria (10,000 elementos)
         btnBusquedaOrden.addActionListener(e -> ejecutarBusquedaBinariaDirecto());
 
-        // 3. Ordenamiento lento -> submenú con Burbuja (500,000) e Insercion (500,000)
         btnOrdenLento.addActionListener(e -> abrirSubmenu(
                 "Ordenamiento lento",
                 new String[]{"Burbuja (500,000 elementos)", "Insercion (500,000 elementos)"},
@@ -88,7 +77,6 @@ public class MenuRecopilatorio extends JFrame {
                 }
         ));
 
-        // 4. Ordenamiento múltiple -> submenú con Ordenamiento (100,000) y Algoritmo (100,000)
         btnOrdenMultiple.addActionListener(e -> abrirSubmenu(
                 "Ordenamiento múltiple",
                 new String[]{"Ordenamiento (100,000 - Hoare, Lomuto, Inserción, Burbuja)", "Algoritmo (100,000 - Rápidos y Lentos)"},
@@ -98,7 +86,6 @@ public class MenuRecopilatorio extends JFrame {
                 }
         ));
 
-        // 5. Estructuras sin búsqueda/ordenamiento -> Vendedores (captura por ventana)
         btnEstructuras.addActionListener(e -> abrirSubmenu(
                 "Estructuras sin búsqueda/ordenamiento",
                 new String[]{"Vendedores (capturar productos y ver ventas)"},
