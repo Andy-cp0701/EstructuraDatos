@@ -1,4 +1,4 @@
-package com.mycompany.ordenamiento;
+package com.mycompany;
 import java.util.Arrays;
 import java.util.Random;
 public class Ordenamiento {

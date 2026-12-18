@@ -1,4 +1,4 @@
-package com.mycompany.algoritmo;
+package com.mycompany;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
