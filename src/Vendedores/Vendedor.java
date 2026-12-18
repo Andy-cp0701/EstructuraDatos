@@ -1,7 +1,7 @@
 package Vendedores;
-public class Vendedor {
+public class Vendedor<String> {
     int clave;
-    String nombre;
+    public String nombre;
     Nodo inicio;
     Nodo fin;   
 
