@@ -25,30 +25,36 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 public class MenuRecopilatorio extends JFrame {
-private final JTextArea areaSalida;
+    private final JTextArea areaSalida;
+
     public MenuRecopilatorio() {
         setTitle("Recopilatorio - Estructura de Datos");
         setSize(780, 540);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
+
         JLabel titulo = new JLabel("Proyecto Recopilatorio de Estructuras y Algoritmos", SwingConstants.CENTER);
         titulo.setFont(new Font("SansSerif", Font.BOLD, 18));
         titulo.setBorder(BorderFactory.createEmptyBorder(12, 10, 4, 10));
         add(titulo, BorderLayout.NORTH);
+
         JPanel panelBotones = new JPanel(new GridLayout(5, 1, 10, 10));
         panelBotones.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 10));
+
         JButton btnSoloBusqueda = new JButton("1. Solo búsqueda");
         JButton btnBusquedaOrden = new JButton("2. Búsqueda y ordenamiento");
         JButton btnOrdenLento = new JButton("3. Ordenamiento lento");
         JButton btnOrdenMultiple = new JButton("4. Ordenamiento múltiple");
         JButton btnEstructuras = new JButton("5. Estructuras sin búsqueda/ordenamiento");
+
         panelBotones.add(btnSoloBusqueda);
         panelBotones.add(btnBusquedaOrden);
         panelBotones.add(btnOrdenLento);
         panelBotones.add(btnOrdenMultiple);
         panelBotones.add(btnEstructuras);
         add(panelBotones, BorderLayout.WEST);
+
         areaSalida = new JTextArea();
         areaSalida.setEditable(false);
         areaSalida.setFont(new Font("Monospaced", Font.PLAIN, 13));
@@ -62,7 +68,12 @@ private final JTextArea areaSalida;
                 new String[]{"BusquedaSecu (ingresar 15 datos y buscar)", "BusquedaGUI (Ventana matriz 4x4)"},
                 new Runnable[]{
                         this::ejecutarBusquedaSecuConDatos,
-                        () -> SwingUtilities.invokeLater(() -> new Ventana().setVisible(true))
+                        () -> SwingUtilities.invokeLater(() -> {
+                            Ventana v = new Ventana();
+                            v.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                            v.setLocationRelativeTo(this);
+                            v.setVisible(true);
+                        })
                 }
         ));
 
@@ -86,11 +97,8 @@ private final JTextArea areaSalida;
                 }
         ));
 
-        btnEstructuras.addActionListener(e -> abrirSubmenu(
-                "Estructuras sin búsqueda/ordenamiento",
-                new String[]{"Vendedores (capturar productos y ver ventas)"},
-                new Runnable[]{this::ejecutarVendedoresConDatos}
-        ));
+        // Ejecuta directo Vendedores sin submenú intermedio
+        btnEstructuras.addActionListener(e -> ejecutarVendedoresConDatos());
     }
 
     private void abrirSubmenu(String titulo, String[] opciones, Runnable[] acciones) {
