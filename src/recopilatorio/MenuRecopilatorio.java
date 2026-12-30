@@ -240,7 +240,6 @@ public class MenuRecopilatorio extends JFrame {
     private void ejecutarVendedoresConDatos() {
         Vendedores.Vendedor v1 = new Vendedores.Vendedor(1, "Vendedor 1");
         Vendedores.Vendedor v2 = new Vendedores.Vendedor(2, "Vendedor 2");
-
         while (true) {
             String[] opciones = {
                     "Agregar producto Vendedor 1",
