@@ -97,7 +97,6 @@ public class MenuRecopilatorio extends JFrame {
                 }
         ));
 
-        // Ejecuta directo Vendedores sin submenú intermedio
         btnEstructuras.addActionListener(e -> ejecutarVendedoresConDatos());
     }
 
